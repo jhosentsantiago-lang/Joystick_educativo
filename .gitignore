@@ -1,0 +1,22 @@
+# Ambiente Virtual Python
+venv/
+env/
+ENV/
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Archivos temporales
+*.tmp
+.DS_Store
+
+# Ambiente local
+.env
+.vscode/
+.idea/
+
+# Node (si aplica)
+node_modules/
+package-lock.json

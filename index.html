@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Educativo - Persona 1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- PANTALLA PRINCIPAL (ARRIBA) - MEJORADA -->
+        <div class="screen">
+            <div class="screen-content">
+                <!-- Estado: BLOQUEADO -->
+                <div id="estado-sistema" class="estado-bloque">
+                    <div class="welcome-screen">
+                        <h1>🎮 CONTROL EDUCATIVO</h1>
+                        <div class="welcome-subtitle">Sistema Interactivo de Aprendizaje</div>
+                        <div class="welcome-description">
+                            <p>Bienvenido al Control Educativo Interactivo</p>
+                            <p>Explora 4 temas fascinantes con juegos educativos</p>
+                        </div>
+                        <div class="pulse-button">
+                            <span class="pulse-text">Presiona START para comenzar</span>
+                            <div class="pulse"></div>
+                        </div>
+                        <div class="welcome-stats">
+                            <div class="stat">
+                                <span class="stat-number">4</span>
+                                <span class="stat-label">Temas</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">20</span>
+                                <span class="stat-label">Juegos</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">60+</span>
+                                <span class="stat-label">Preguntas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenido del tema -->
+                <div id="contenido-tema" style="display: none;">
+                    <div class="tema-header">
+                        <div id="titulo-tema-icon" class="tema-icon">📚</div>
+                        <div class="tema-info">
+                            <h2 id="titulo-tema"></h2>
+                            <p id="desc-tema"></p>
+                        </div>
+                    </div>
+                    <div class="tipos-grid">
+                        <div id="tipos-disponibles"></div>
+                    </div>
+                    <div class="navigation-hint">
+                        <p>💡 Usa <span class="botton-key">↑ ↓ ← →</span> para seleccionar categorías y <span class="botton-key">A</span> <span class="botton-key">B</span> <span class="botton-key">X</span> <span class="botton-key">Y</span> para ver los temas.</p>
+                        <p>💡 R1 / L1 circulan categorías o temas según pantalla activa. L2 abre Juego General, R2 abre Juego Específico.</p>
+                    </div>
+                </div>
+
+                <!-- Juego general -->
+                <div id="juego-general" style="display: none;">
+                    <div class="juego-header">
+                        <div class="juego-title-section">
+                            <h2 id="titulo-juego"></h2>
+                            <div id="juego-progreso" class="progreso-bar">
+                                <div class="progreso-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="juego-container">
+                        <div class="pregunta-section">
+                            <div class="pregunta-number">Pregunta <span id="num-pregunta">1</span></div>
+                            <div id="contenido-juego" class="pregunta-content"></div>
+                        </div>
+                        <div id="opciones-juego" class="opciones-grid">
+                            <button class="opcion a" data-key="a">
+                                <div class="opcion-letra">A</div>
+                                <span id="texto-a"></span>
+                            </button>
+                            <button class="opcion b" data-key="b">
+                                <div class="opcion-letra">B</div>
+                                <span id="texto-b"></span>
+                            </button>
+                            <button class="opcion x" data-key="x">
+                                <div class="opcion-letra">X</div>
+                                <span id="texto-x"></span>
+                            </button>
+                            <button class="opcion y" data-key="y">
+                                <div class="opcion-letra">Y</div>
+                                <span id="texto-y"></span>
+                            </button>
+                        </div>
+                        <div id="feedback-juego" class="feedback-section"></div>
+                        <div id="general-game-stage" class="game-stage" tabindex="0"></div>
+                    </div>
+                </div>
+
+                <!-- Juego específico -->
+                <div id="juego-especifico" style="display: none;">
+                    <div class="juego-header">
+                        <div class="juego-title-section">
+                            <h2 id="titulo-juego-esp"></h2>
+                            <div id="juego-progreso-esp" class="progreso-bar">
+                                <div class="progreso-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="juego-container">
+                        <div class="pregunta-section">
+                            <div class="pregunta-number">Pregunta <span id="num-pregunta-esp">1</span></div>
+                            <div id="contenido-juego-esp" class="pregunta-content"></div>
+                        </div>
+                        <div id="opciones-juego-esp" class="opciones-grid">
+                            <button class="opcion a" data-key="a">
+                                <div class="opcion-letra">A</div>
+                                <span id="texto-a-esp"></span>
+                            </button>
+                            <button class="opcion b" data-key="b">
+                                <div class="opcion-letra">B</div>
+                                <span id="texto-b-esp"></span>
+                            </button>
+                            <button class="opcion x" data-key="x">
+                                <div class="opcion-letra">X</div>
+                                <span id="texto-x-esp"></span>
+                            </button>
+                            <button class="opcion y" data-key="y">
+                                <div class="opcion-letra">Y</div>
+                                <span id="texto-y-esp"></span>
+                            </button>
+                        </div>
+                        <div id="feedback-juego-esp" class="feedback-section"></div>
+                        <div id="specific-game-stage" class="game-stage" tabindex="0"></div>
+                    </div>
+                </div>
+
+                <!-- Contenido Informativo (Categorías) -->
+                <div id="contenido-informativo" style="display: none;">
+                    <div class="contenido-header">
+                        <div id="breadcrumb" class="breadcrumb"></div>
+                        <h2 id="titulo-contenido"></h2>
+                        <p id="subtitulo-contenido"></p>
+                    </div>
+                    <div id="cuerpo-contenido" class="contenido-body" tabindex="0"></div>
+                    <div id="scroll-indicator" class="scroll-indicator">▼ Desplaza para ver más contenido</div>
+                    <div class="contenido-footer">
+                        <p>💡 Presiona <span class="botton-key">L2</span> para Juego General o <span class="botton-key">R2</span> para Juego Específico</p>
+                    </div>
+                </div>
+
+                <!-- Info de estado -->
+                <div id="info-estado" class="info-estado" style="display: none;">
+                    <div class="info-item">
+                        <div class="info-label">📌 Tema</div>
+                        <div class="info-value"><span id="tema-actual"></span></div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">📋 Tipo</div>
+                        <div class="info-value"><span id="tipo-actual"></span></div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">⚙️ Estado</div>
+                        <div class="info-value"><span id="estado-actual"></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTROL XBOX (ABAJO) -->
+        <div class="control-xbox">
+            <!-- Panel izquierdo -->
+            <div class="control-left">
+                <!-- L1, L2 -->
+                <div class="botones-hombro left">
+                    <button id="btn-l1" class="hombro l1" title="L1">L1</button>
+                    <button id="btn-l2" class="hombro l2" title="L2">L2</button>
+                </div>
+
+                <!-- Cruceta -->
+                <div class="cruceta">
+                    <button id="btn-arriba" class="cruz arriba">↑</button>
+                    <div class="cruz-centro">
+                        <button id="btn-izq" class="cruz izq">←</button>
+                        <button id="btn-der" class="cruz der">→</button>
+                    </div>
+                    <button id="btn-abajo" class="cruz abajo">↓</button>
+                </div>
+            </div>
+
+            <!-- Centro -->
+            <div class="control-center">
+                <button id="btn-start" class="btn-central start">START</button>
+                <button id="btn-menu" class="btn-central menu">MENU</button>
+            </div>
+
+            <!-- Panel derecho -->
+            <div class="control-right">
+                <!-- R1, R2 -->
+                <div class="botones-hombro right">
+                    <button id="btn-r1" class="hombro r1" title="R1">R1</button>
+                    <button id="btn-r2" class="hombro r2" title="R2">R2</button>
+                </div>
+
+                <!-- Botones ABXY -->
+                <div class="botones-abxy">
+                    <div class="fila-arriba">
+                        <button id="btn-y" class="boton y">Y</button>
+                    </div>
+                    <div class="fila-centro">
+                        <button id="btn-x" class="boton x">X</button>
+                        <button id="btn-b" class="boton b">B</button>
+                    </div>
+                    <div class="fila-abajo">
+                        <button id="btn-a" class="boton a">A</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Información de ayuda -->
+        <div class="help-text">
+            <p>💡 <strong>Controles:</strong> START (Iniciar) | L1 (Temas) | R1 (Tipos A/B/X/Y) | L2 (Juego General) | R2 (Juego Específico)</p>
+        </div>
+
+        <!-- Botón Fullscreen -->
+        <button id="btn-fullscreen" class="btn-fullscreen" title="Pantalla completa">⛶</button>
+    </div>
+
+    <script src="data-loader.js"></script>
+    <script src="control.js"></script>
+    <script src="app.js"></script>
+    
+    <script>
+        // 🐍 Inicializar con TODO el control en Python
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🐍 Inicializando Control Educativo - TODO en Python');
+            if (window.pyClient) {
+                pyClient.inicializar().then(() => {
+                    console.log('✅ Sistema listo - Python controla TODO');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
